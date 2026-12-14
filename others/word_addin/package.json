@@ -53,8 +53,8 @@
     "process": "^0.11.10",
     "source-map-loader": "^5.0.0",
     "webpack": "^5.107.2",
-    "webpack-cli": "^7.0.3",
-    "webpack-dev-server": "5.2.6"
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "6.2.1"
   },
   "prettier": "office-addin-prettier-config",
   "browserslist": [
