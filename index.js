@@ -145,7 +145,7 @@ if (typeof document !== "undefined") {
         }
 
         field.content.innerHTML =
-          renderer.renderHtml(field.textarea.value) + "\n";
+          renderer.renderHtml(field.textarea.value, field.textarea.dataset.separator) + "\n";
         syncScroll(field.textarea, field.backdrop);
       };
 
@@ -599,6 +599,7 @@ if (typeof document !== "undefined") {
 
       that.generatePhrases = () => {
         const text = $("phrase_generate_input");
+        const separator = $("phrase_generate_separator").value;
         const lines = text.value.trim().split("\n");
         if (lines.length === 0) {
           renderEmptyInput(
@@ -610,12 +611,13 @@ if (typeof document !== "undefined") {
         let output = [];
         for (let i = 0; i < lines.length; i++) {
           const line = lines[i].trim();
-          const reading = that.service.convertTextToRawReadings(line);
+          const reading = that.service.convertTextToRawReadings(line, separator);
           const perline = line + " " + reading;
           output.push(perline);
         }
         let finalOutput = output.join("\n");
         let outputTextArea = $("phrase_generate_output");
+        outputTextArea.dataset.separator = separator;
         outputTextArea.value = finalOutput;
         syntaxHighlightManager.refresh("phrase_generate_output");
         outputTextArea.focus();

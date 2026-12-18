@@ -523,6 +523,14 @@
       </div>
       <div class="right">
         <h2>詞庫產生工具</h2>
+        <p>
+          <label for="phrase_generate_separator">注音分隔符號</label>
+          <select id="phrase_generate_separator">
+            <option value="-">預設 ("-")</option>
+            <option value=" ">空白 (" ")</option>
+            <option value="&#9;">Tab ("\t")</option>
+          </select>
+        </p>
         <p>輸入想要產生的詞條之後（一個詞條一行），按下下方的「轉換」按鈕。</p>
         <p>
           <button onclick="example.service.generatePhrases();return false;">
