@@ -12,6 +12,13 @@ const expectDocumented = (source: string, signature: string): void => {
 };
 
 describe("public API documentation", () => {
+  test("documents the raw reading separator", () => {
+    expectDocumented(
+      readSource("McBopomofo/Service.ts"),
+      "public convertTextToRawReadings(",
+    );
+  });
+
   test("documents root and submodule entry points", () => {
     expectDocumented(readSource("index.ts"), "export { InputController }");
     expectDocumented(readSource("index.ts"), "export { Service }");

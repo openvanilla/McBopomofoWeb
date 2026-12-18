@@ -274,6 +274,16 @@ describe("Service", () => {
     expect(result).toBe("ㄒㄧㄠˇ-ㄇㄞˋ-ㄓㄨˋ-ㄧㄣ-ㄕㄨ-ㄖㄨˋ-ㄈㄚˇ");
   });
 
+  test.each([" | ", "", " "])("uses raw reading separator %j", (separator) => {
+    const service = new Service();
+    expect(service.convertTextToRawReadings("小麥", separator)).toBe(
+      "ㄒㄧㄠˇ" + separator + "ㄇㄞˋ"
+    );
+    expect(service.convertTextToRawReadings("ABC" + separator, separator)).toBe(
+      "ABC" + separator
+    );
+  });
+
   test("passes through non-reading text when converting to raw readings", () => {
     const service = new Service();
 

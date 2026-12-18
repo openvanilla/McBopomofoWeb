@@ -19,16 +19,16 @@
   const isValidReadingSegment = (segment) =>
     bpmfSegmentPattern.test(segment) || latinSegmentPattern.test(segment);
 
-  const isValidReading = (reading) =>
+  const isValidReading = (reading, separator) =>
     reading.length > 0 &&
-    reading.split("-").every((segment) => isValidReadingSegment(segment));
+    reading.split(separator).every((segment) => isValidReadingSegment(segment));
 
-  const tokenizeReading = (reading) => {
+  const tokenizeReading = (reading, separator) => {
     if (reading.length === 0) {
       return [];
     }
 
-    const parts = reading.split("-");
+    const parts = reading.split(separator);
     const tokens = [];
     for (let i = 0; i < parts.length; i++) {
       const part = parts[i];
@@ -41,13 +41,14 @@
         ),
       );
       if (i < parts.length - 1) {
-        tokens.push(wrapToken("separator separator-hyphen", "-"));
+        const type = separator === "-" ? "separator-hyphen" : "separator-space";
+        tokens.push(wrapToken(`separator ${type}`, separator));
       }
     }
     return tokens;
   };
 
-  const tokenizeLine = (line) => {
+  const tokenizeLine = (line, separator = "-") => {
     if (/^\s*#/.test(line)) {
       return [wrapToken("comment", line)];
     }
@@ -58,22 +59,22 @@
     }
 
     const [, phrase, spacing, reading] = match;
-    if (!isValidReading(reading)) {
+    if (!isValidReading(reading, separator)) {
       return [wrapToken("error", line)];
     }
 
     return [
       wrapToken("phrase", phrase),
       wrapToken("separator separator-space", spacing),
-      ...tokenizeReading(reading),
+      ...tokenizeReading(reading, separator),
     ];
   };
 
-  const renderHtml = (text) =>
+  const renderHtml = (text, separator = "-") =>
     text
       .split("\n")
       .map((line) =>
-        tokenizeLine(line)
+        tokenizeLine(line, separator)
           .map(
             (token) =>
               `<span class="syntax-token ${token.type

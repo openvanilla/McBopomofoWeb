@@ -409,6 +409,7 @@ export class Service {
   /**
    * Converts text to raw Bopomofo readings.
    * @param input The text input
+   * @param separator The separator between readings. Defaults to "-".
    * @returns The raw Bopomofo output
    * @example
    * ``` typescript
@@ -417,20 +418,22 @@ export class Service {
    * let output = service.convertTextToRawReadings(input);
    * ```
    */
-  public convertTextToRawReadings(input: string): string {
-    let output = this.convertText(
+  public convertTextToRawReadings(input: string, separator = "-"): string {
+    let endsWithReading = false;
+    const output = this.convertText(
       input,
-      (reading: string, value: string) => {
-        return reading + "-";
+      (reading) => {
+        endsWithReading = true;
+        return reading + separator;
       },
-      (input: string) => {
-        return input;
+      (text) => {
+        endsWithReading = false;
+        return text;
       }
     );
-    if (output.endsWith("-")) {
-      output = output.substring(0, output.length - 1);
-    }
-    return output;
+    return endsWithReading && output.endsWith(separator)
+      ? output.slice(0, output.length - separator.length)
+      : output;
   }
 
   /**

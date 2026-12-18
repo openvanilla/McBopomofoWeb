@@ -26,7 +26,7 @@ McBopomofoWeb is a TypeScript implementation of the McBopomofo (小麥注音) in
 - **CandidateController.ts**: Manages candidate selection and display
 - **InputHelperNumber.ts**: A helper class for handling number inputs.
 - **InputState.ts**: Input state machine and mode management. It defines various states like `Inputting`, `ChoosingCandidate`, the feature-driven `Big5` / `Iroha` custom input states, the `IrohaCandidate` candidate-selection state, and a unified `NumberInput` state.
-- **Service.ts**: Core input method service interface
+- **Service.ts**: Core input method service interface. Pass an optional separator to `convertTextToRawReadings` (default `"-"`, empty string for joined readings).
 - **DictionaryServices.ts**: Dictionary and character-information lookup helpers used by candidate detail flows
 - **WebLanguageModel.ts**: Language model for character prediction
 - **UserOverrideModel.ts**: User customization and learning
